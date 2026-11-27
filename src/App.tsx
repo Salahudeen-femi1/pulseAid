@@ -10,6 +10,7 @@ import Dashboard from './pages/dashboard/Dashboard'
 import Donors from './pages/dashboard/Donors'
 import EmailVerification from './pages/emailVerification/ResendEmai.tsx'
 import VerifyEmail from './pages/emailVerification/verify-email.tsx'
+import EmailInput from './pages/emailVerification/EmailInput.tsx'
 
 function App() {
 
@@ -21,6 +22,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/emailVerification" element={<EmailVerification />} />
+        <Route path="/email-input" element={<EmailInput />} />
         <Route path="/verify-email" element={<VerifyEmail />} />
         <Route path="/dashboard/overview" element={
           <MainLayout

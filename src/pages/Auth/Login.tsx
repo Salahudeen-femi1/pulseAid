@@ -34,7 +34,8 @@ const Login: React.FC = () => {
 
             if (!response.isVerified) {
                 toast.error("Your account is not verified.");
-                navigate("/verify-email");
+                localStorage.setItem("verificationEmail", response.user.email);
+                navigate("/emailVerification");
                 return;
             }
 
@@ -56,8 +57,15 @@ const Login: React.FC = () => {
                 return;
             }
         },
-        onError: (error) => {
-            if (axios.isAxiosError(error)) {
+        onError: (error, credentials) => {
+            if (axios.isAxiosError<{ error?: string; message?: string }>(error)) {
+                if (error.response?.data?.error === "AUTH_EMAIL_NOT_VERIFIED") {
+                    localStorage.setItem("verificationEmail", credentials.email);
+                    toast.error(error.response.data.message || "Please verify your email before logging in.");
+                    navigate("/email-input");
+                    return;
+                }
+
                 toast.error(
                     error.response?.data?.message || "Something went wrong"
                 );
