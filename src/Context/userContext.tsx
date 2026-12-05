@@ -1,26 +1,27 @@
 import React, { createContext, useCallback, useContext, useEffect } from 'react'
 import { toast } from 'sonner';
 import api, { setupInterceptors } from '../helper/api';
+import type { User } from '../helper/authService';
 
-export interface UserProps {
-    id: number;
-    name: string;
-    email: string;
-    phone: string;
-    role: string;
-    status?: "PENDING" | "SUCCESS" | "";
-    isEmailVerified?: boolean;
-}
+// export interface UserProps {
+//     id: number;
+//     name: string;
+//     email: string;
+//     phone: string;
+//     role: string;
+//     status?: "PENDING" | "SUCCESS" | "";
+//     isEmailVerified?: boolean;
+// }
 
 interface UserProviderProps {
     children: React.ReactNode;
 }
 
 interface UserContextType {
-    user: UserProps | null;
+    user: User | null;
     token: string | null;
     role: string | null;
-    login: (token: string, user: UserProps, role: string) => Promise<void>;
+    login: (token: string, user: User, role: string) => Promise<void>;
     logout: () => void;
     isLoggedIn: boolean;
     refreshUser: (token: string) => Promise<void>;
@@ -31,7 +32,7 @@ const UserContext = createContext<UserContextType | undefined>(undefined);
 
 export default function UserProvider({ children }: UserProviderProps) {
 
-    const [user, setUser] = React.useState<UserProps | null>(null);
+    const [user, setUser] = React.useState<User | null>(null);
     const [loading, setLoading] = React.useState(true);
     const [role, setRole] = React.useState<string | null>(null);
     const [token, setToken] = React.useState<string | null>(null);
@@ -103,7 +104,7 @@ export default function UserProvider({ children }: UserProviderProps) {
         initAuth();
     }, [logout, refreshUser]);
 
-    const login = async (token: string, user: UserProps, role: string) => {
+    const login = async (token: string, user: User, role: string) => {
         console.log(user);
         try {
             localStorage.setItem("token", token);
