@@ -1,9 +1,30 @@
 import type { RegisterFormValues } from "../lib/interfaces";
 import api from "./api"
 
-export const loginService = async (payload: { email: string; password: string }) => {
+export interface User {
+    id: string,
+    firstName: string,
+    lastName: string,
+    email: string,
+    phone: string,
+    role: "DONOR" | "HOSPITAL",
+    status: string,
+    isEmailVerified: true
+}
+
+export interface LoginResponse {
+    message: string;
+    data: {
+        accessToken: string;
+        refreshToken: string;
+        user: User
+    }
+}
+
+
+export const loginService = async (payload: { email: string; password: string }): Promise<LoginResponse> => {
     const response = await api.post('/v1/auth/login', payload)
-    return response.data.data
+    return response.data
 }
 
 export const registerService = async (values: RegisterFormValues) => {
@@ -16,7 +37,7 @@ interface VerifyEmailProp {
 }
 
 export const verifyEmailService = async (value: VerifyEmailProp) => {
-    const response = await api.get('/v1/auth/verify-email', { params: value })
+    const response = await api.post('/v1/auth/verify-email', value)
     console.log(response)
     return response
 }

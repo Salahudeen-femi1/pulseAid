@@ -5,9 +5,9 @@ import { FiEye, FiEyeOff } from 'react-icons/fi';
 import { assets } from '../../assets/assets';
 import { Link, useNavigate } from 'react-router-dom';
 import { useUser } from '../../Context/userContext';
-import type { UserProps } from '../../Context/userContext';
+// import type { UserProps } from '../../Context/userContext';
 import { useMutation } from '@tanstack/react-query'
-import { loginService } from '../../helper/authService';
+import { loginService, type LoginResponse } from '../../helper/authService';
 import { toast } from 'sonner';
 import axios from 'axios';
 
@@ -18,12 +18,15 @@ const Login: React.FC = () => {
     const navigate = useNavigate()
 
     const mutation = useMutation<
-        { token: string; user: UserProps, isVerified: boolean },
+        LoginResponse,
         unknown,
         { email: string; password: string }
     >({
         mutationFn: loginService,
-        onSuccess: async (response) => {
+        onSuccess: async (loginResponse) => {
+            toast.success(loginResponse.message);
+            const response = loginResponse.data
+            const user = response.user
             console.log("login response", response)
 
             if (!response.user) {
@@ -32,7 +35,7 @@ const Login: React.FC = () => {
                 return;
             }
 
-            if (!response.isVerified) {
+            if (!user.isEmailVerified) {
                 toast.error("Your account is not verified.");
                 localStorage.setItem("verificationEmail", response.user.email);
                 navigate("/emailVerification");
@@ -40,20 +43,20 @@ const Login: React.FC = () => {
             }
 
             await login(
-                response.token,
-                response.user,
-                response.user.role
+                response.accessToken,
+                user,
+                user.role
             )
 
-            if (response.user.role === "admin") {
+            if (user.role === "HOSPITAL") {
                 toast.success("Login successfully")
                 navigate("/admin/dashboard");
                 return;
             }
 
-            if (response.user.role === "donor") {
+            if (response.user.role === "DONOR") {
                 toast.success("Login successfully")
-                navigate("/dashboard");
+                navigate("/dashboard/overview");
                 return;
             }
         },
