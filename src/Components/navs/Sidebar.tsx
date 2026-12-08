@@ -200,13 +200,13 @@ const Sidebar = ({
           >
             <span className="w-8 h-8 group-hover:bg-light-secondary bg-white text-primary flex items-center justify-center font-extrabold rounded-full">
               {getInitials(
-                user?.name?.split(" ")?.[0] ?? "C",
-                user?.name?.split(" ")?.[1] ?? "N",
+                user?.firstName ?? "C",
+                user?.lastName ?? "N",
               )}
             </span>
             {isExpanded && (
               <span className="font-semibold w-[calc(100%-42px)] line-clamp-1">
-                {user?.name}
+                {user ? `${user.firstName} ${user.lastName}` : ""}
               </span>
             )}
           </div>

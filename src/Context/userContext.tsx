@@ -104,12 +104,12 @@ export default function UserProvider({ children }: UserProviderProps) {
         initAuth();
     }, [logout, refreshUser]);
 
-    const login = async (token: string, user: User, role: string) => {
+    const login = async (token: string, user: User) => {
         console.log(user);
         try {
             localStorage.setItem("token", token);
             localStorage.setItem("user", JSON.stringify(user));
-            localStorage.setItem("role", role);
+            // localStorage.setItem("role", role);
             setToken(token);
             setRole(role);
             setUser(user);

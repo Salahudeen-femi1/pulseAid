@@ -6,7 +6,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { assets } from '../../assets/assets';
 import { useMutation } from '@tanstack/react-query';
 import { registerService, resendEmailService } from '../../helper/authService';
-import type { UserProps } from '../../Context/userContext';
 import { toast } from 'sonner';
 import type { RegisterFormValues } from '../../lib/interfaces';
 import axios from 'axios';
@@ -17,7 +16,7 @@ const Register: React.FC = () => {
     const navigate = useNavigate()
 
     const mutation = useMutation<
-        { message?: string; token: string; user?: UserProps; role?: string; email: string; }, Error, RegisterFormValues>({
+        { message?: string; token: string; user: any; role?: string; email: string; }, Error, RegisterFormValues>({
             mutationFn: registerService,
             onSuccess: async (response) => {
                 toast.success("Registration successful")

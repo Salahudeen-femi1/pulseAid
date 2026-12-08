@@ -2,7 +2,6 @@ import React, { useState, useRef } from "react";
 import { IoChevronDown } from "react-icons/io5";
 import { Link } from "react-router-dom";
 import { PiUser, PiGear, PiSignOut } from "react-icons/pi";
-import { assets } from "../../assets/assets";
 import { getInitials } from "../../helper/utilitty";
 import { useUser } from "../../Context/userContext";
 // import ThemeToggle from "../ui/ThemeToggle";
@@ -35,20 +34,12 @@ const TopNav: React.FC<TopNavProps> = () => {
             className="flex items-center gap-2 border-l border-primary/10 dark:border-light-tetiary/10 ps-4 hover:opacity-80 transition"
           >
             <div className="w-8 h-8 rounded-full overflow-hidden ring-2 ring-primary/20 dark:ring-primary">
-              {user?.role === "admin" ? (
-                <img
-                  src={assets.logo}
-                  alt="User Profile"
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <h2 className="items-center flex flex-col translate-y-1">
-                  {getInitials(
-                    user?.name?.split(" ")?.[0] ?? "C",
-                    user?.name?.split(" ")?.[1] ?? "N",
-                  )}
-                </h2>
-              )}
+              <h2 className="items-center flex flex-col translate-y-1">
+                {getInitials(
+                  user?.firstName ?? "C",
+                  user?.lastName ?? "N",
+                )}
+              </h2>
             </div>
             <IoChevronDown
               className={`transition-transform ${
