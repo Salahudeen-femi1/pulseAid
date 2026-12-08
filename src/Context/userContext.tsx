@@ -58,8 +58,9 @@ export default function UserProvider({ children }: UserProviderProps) {
                 const response = await api.get("/v1/users/me");
                 console.log("response:", response)
 
-                localStorage.setItem("user", JSON.stringify(response.data));
-                setUser(response.data);
+                const refreshedUser = response.data.data ?? response.data;
+                localStorage.setItem("user", JSON.stringify(refreshedUser));
+                setUser(refreshedUser);
             } catch (err: unknown) {
                 console.error("Failed to refresh user:", err);
                 if (err && typeof err === "object" && "response" in err) {
